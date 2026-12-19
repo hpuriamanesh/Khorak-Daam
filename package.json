@@ -1,0 +1,8 @@
+{
+  "name": "khorak-daam-accounting",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["client", "server"],
+  "scripts": {"dev": "concurrently -k \"npm:dev --workspace server\" \"npm:dev --workspace client\"", "build": "npm run build --workspace client", "start": "npm run start --workspace server", "android:init": "cd client && npx cap add android", "android:sync": "npm run build --workspace client && cd client && npx cap sync android"},
+  "devDependencies": {"concurrently": "^9.1.2"}
+}

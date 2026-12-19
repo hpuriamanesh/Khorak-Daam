@@ -1,0 +1,17 @@
+services:
+  khorak-daam:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      PORT: 4000
+      DB_PATH: /data/khorak.db
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INITIAL_PASSWORD_QASEM: ${INITIAL_PASSWORD_QASEM:?Set INITIAL_PASSWORD_QASEM in .env}
+      INITIAL_PASSWORD_MAHMOOD: ${INITIAL_PASSWORD_MAHMOOD:?Set INITIAL_PASSWORD_MAHMOOD in .env}
+      INITIAL_PASSWORD_ADMIN: ${INITIAL_PASSWORD_ADMIN:?Set INITIAL_PASSWORD_ADMIN in .env}
+    volumes:
+      - khorak-data:/data
+volumes:
+  khorak-data:

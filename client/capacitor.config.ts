@@ -1,0 +1,1 @@
+import type { CapacitorConfig } from '@capacitor/cli'; declare const process:{env:Record<string,string|undefined>}; const remote=process.env.CAPACITOR_SERVER_URL; const config: CapacitorConfig = {appId:'ir.khorakdaam.app',appName:'خوراک‌دار',webDir:'dist',server:remote?{url:remote,androidScheme:'https'}:{androidScheme:'https'}}; export default config;

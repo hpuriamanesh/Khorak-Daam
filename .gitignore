@@ -1,0 +1,6 @@
+node_modules/
+client/dist/
+client/android/
+server/data/
+.env
+.DS_Store
